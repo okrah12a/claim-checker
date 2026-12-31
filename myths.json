@@ -1,0 +1,65 @@
+[
+  {
+    "id": "hpv_infertility",
+    "claim": "The HPV vaccine causes infertility",
+    "verdict": "False",
+    "answer": "WHO's safety committee found the evidence does not suggest HPV vaccines cause infertility.",
+    "source": "https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/human-papillomavirus-vaccines/infertility",
+    "reply": "I know this is worrying. I checked: WHO's safety committee found the evidence does not suggest HPV vaccines cause infertility. You can read it here: https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/human-papillomavirus-vaccines/infertility",
+    "last_checked": ""
+  },
+  {
+    "id": "autism",
+    "claim": "Vaccines such as MMR cause autism",
+    "verdict": "False",
+    "answer": "WHO says research has not shown that vaccines cause autism.",
+    "source": "https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "reply": "I know this is worrying. I checked: WHO says research has not shown that vaccines cause autism. You can read it here: https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "last_checked": ""
+  },
+  {
+    "id": "hygiene",
+    "claim": "Good hygiene means vaccines are not needed",
+    "verdict": "False",
+    "answer": "Clean water and handwashing help, but many diseases can still spread without vaccination.",
+    "source": "https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "reply": "I know this is worrying. I checked: Clean water and handwashing help, but many diseases can still spread without vaccination. You can read it here: https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "last_checked": ""
+  },
+  {
+    "id": "catch_it",
+    "claim": "It is better to catch the disease than be vaccinated",
+    "verdict": "False",
+    "answer": "Catching the disease can cause serious harm. Vaccines build protection without that risk of the illness.",
+    "source": "https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "reply": "I know this is worrying. I checked: Catching the disease can cause serious harm. Vaccines build protection without that risk of the illness. You can read it here: https://www.who.int/vietnam/news/feature-stories/detail/questions-and-answers-on-immunization",
+    "last_checked": ""
+  },
+  {
+    "id": "measles_mild",
+    "claim": "Measles is harmless",
+    "verdict": "False",
+    "answer": "Measles can cause serious illness and death, especially in young children. A vaccine prevents it.",
+    "source": "https://www.who.int/news-room/fact-sheets/detail/measles",
+    "reply": "I know this is worrying. I checked: Measles can cause serious illness and death, especially in young children. A vaccine prevents it. You can read it here: https://www.who.int/news-room/fact-sheets/detail/measles",
+    "last_checked": ""
+  },
+  {
+    "id": "polio_gone",
+    "claim": "Polio is gone, so children no longer need the vaccine",
+    "verdict": "False",
+    "answer": "Polio has not been wiped out. While it circulates anywhere, unvaccinated children can be at risk.",
+    "source": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+    "reply": "I know this is worrying. I checked: Polio has not been wiped out. While it circulates anywhere, unvaccinated children can be at risk. You can read it here: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+    "last_checked": ""
+  },
+  {
+    "id": "malaria_net",
+    "claim": "After the malaria vaccine a child does not need a mosquito net",
+    "verdict": "False",
+    "answer": "The vaccine gives partial protection. Keep using nets and other WHO-recommended protection.",
+    "source": "https://www.who.int/news-room/questions-and-answers/item/q-a-on-rts-s-malaria-vaccine",
+    "reply": "I know this is worrying. I checked: The vaccine gives partial protection. Keep using nets and other WHO-recommended protection. You can read it here: https://www.who.int/news-room/questions-and-answers/item/q-a-on-rts-s-malaria-vaccine",
+    "last_checked": ""
+  }
+]
