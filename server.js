@@ -69,6 +69,7 @@ chunks_per_source: 3
 
 app.get("/", (req, res) => res.sendFile(__dirname + "/templates/index.html"));
 
+app.get("/api/quiz", (req, res) => res.json(myths));
 app.post("/api/check", async (req, res) => {
   const message = String(req.body?.message ?? "").trim();
   if (!message || message.length > 2000) return res.status(400).json({ status: "bad_input" });
