@@ -294,16 +294,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
           <header class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">The claim we checked</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" id="claim-label">The claim we checked</span>
             <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-pretty" id="claim"></h1>
           </header>
 
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose" id="answer"></p>
+          <p id="ai-note" hidden class="font-body text-body-sm text-light-on-surface-variant">Summarised by AI. Tap Read source to confirm.</p>
 
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/60">
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">menu_book</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">World Health Organization (WHO)</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" id="source-name">World Health Organization (WHO)</span>
             </div>
             <a id="source" target="_blank" rel="noopener" href="#" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm text-light-primary hover:underline font-label text-label-md">
               <span data-design-text-token="label-md">Read source</span>
@@ -372,6 +373,19 @@ function show(isResult, noMatch = false) {
   window.scrollTo(0, 0);
 }
 
+function sourceName(url) {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
+
+function summaryStamp() {
+  $("stamp").className = "inline-flex flex-col items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg border-2 -rotate-1 " +
+    "bg-light-surface-container-low border-light-primary text-light-primary";
+  $("stamp-icon").className = "material-symbols-outlined shrink-0 text-[36px] text-light-primary";
+  $("stamp-icon").textContent = "menu_book";
+  $("verdict").className = "font-display text-headline-lg text-center text-light-primary";
+  $("verdict").textContent = "From a trusted source";
+}
+
 function stamp(verdict) {
   const kind = verdict.toLowerCase();
   const icons = { false: "cancel", true: "check_circle", misleading: "warning" };
@@ -398,10 +412,24 @@ button.addEventListener("click", async () => {
     if (data.status === "match") {
       note.textContent = "";
       stamp(data.verdict);
+      $("ai-note").hidden = true;
+      $("claim-label").textContent = "The claim we checked";
+      $("source-name").textContent = sourceName(data.source);
       $("claim").textContent = `"${data.claim}"`;
       $("answer").textContent = data.answer;
       $("source").href = data.source;
       reply = data.reply;
+      show(true);
+    } else if (data.status === "summary") {
+      note.textContent = "";
+      summaryStamp();
+      $("ai-note").hidden = false;
+      $("claim-label").textContent = "Your question";
+      $("claim").textContent = `"${message}"`;
+      $("answer").textContent = data.answer;
+      $("source-name").textContent = sourceName(data.source_url);
+      $("source").href = data.source_url;
+      reply = `${data.answer}\n(Summarised by AI)\nSource: ${data.source_url}`;
       show(true);
     } else if (data.status === "no_match") {
       note.textContent = "";
