@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaxCheck — Check a vaccine rumour before you share it</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Grenze, serif; font-size: 20px; line-height: 1.5; color: #102A27; background: #fff; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  .top { background: #004A44; color: #fff; }
+  nav.wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 26px; }
+  .brand img { background: #fff; border-radius: 10px; padding: 3px; }
+  .btn { display: inline-block; background: #fff; color: #004A44; text-decoration: none; font-weight: 700; padding: 11px 28px; border-radius: 99px; }
+  a:focus-visible { outline: 3px solid #FFC857; outline-offset: 3px; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-top: 48px; padding-bottom: 80px; }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.02; margin-bottom: 20px; }
+  .hero p { max-width: 480px; margin-bottom: 30px; color: #D7F0EC; }
+  .chat { background: #E8F3EE; color: #102A27; border-radius: 28px; padding: 30px 24px 40px; transform: rotate(2deg); }
+  .msg { background: #fff; border-radius: 4px 20px 20px 20px; padding: 16px 20px; }
+  .msg small { display: block; font-style: italic; color: #5F716E; font-size: 16px; }
+  .msg strong { font-size: 27px; line-height: 1.25; display: block; }
+  .stamp { width: max-content; margin: -8px 0 16px auto; position: relative; border: 5px double #BA1A1A; color: #BA1A1A; background: #fff; font-size: 40px; font-weight: 700; padding: 0 22px; border-radius: 10px; transform: rotate(-11deg); }
+  .reply { background: #C9EBDD; border-radius: 20px 4px 20px 20px; padding: 16px 20px; margin-left: 28px; }
+  h2 { font-size: 38px; line-height: 1.15; margin-bottom: 20px; }
+  .how { padding-top: 72px; padding-bottom: 24px; }
+  .how h2 { text-align: center; font-size: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #BDC9C6; border-radius: 20px; padding: 24px; }
+  .card h3 { color: #005C55; margin-bottom: 8px; }
+  .why { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding-top: 48px; padding-bottom: 64px; }
+  .num { font-size: clamp(72px, 12vw, 128px); font-weight: 700; color: #BA1A1A; line-height: 1; }
+  .why a { color: #005C55; }
+  footer { border-top: 1px solid #BDC9C6; text-align: center; font-size: 16px; padding: 22px; }
+  @media (max-width: 760px) {
+    .hero, .why { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap">
+      <span class="brand"><img src="/logo.svg" alt="" width="40" height="40">VaxCheck</span>
+      <a class="btn" href="/app">Open app</a>
+    </nav>
+    <div class="wrap hero">
+      <div>
+        <h1>Before you forward it, check it.</h1>
+        <p>Paste a vaccine rumour in your own words. Get a plain answer with a link to the source.</p>
+        <a class="btn" href="/app">Check a rumour</a>
+      </div>
+      <div class="chat" aria-label="Example of a checked rumour">
+        <div class="msg"><small>Forwarded many times</small><strong>“Vaccines cause autism!”</strong></div>
+        <div class="stamp">False</div>
+        <div class="reply">Large studies have found no link between vaccines and autism. Source: WHO</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="how">
+      <h2>How it works</h2>
+      <div class="cards">
+        <div class="card"><h3>1. Ask</h3><p>Type the message or question you saw.</p></div>
+        <div class="card"><h3>2. Check</h3><p>VaxCheck looks at saved answers first, then trusted health websites. AI summaries are labelled.</p></div>
+        <div class="card"><h3>3. Share</h3><p>Save an answer card and send it to your family group.</p></div>
+      </div>
+    </section>
+    <section class="why">
+      <div class="num">13.5m</div>
+      <div>
+        <p>infants worldwide received no routine vaccine at all in 2025. Misinformation is one of several causes.</p>
+        <a href="https://allafrica.com/stories/202607150115.html" target="_blank" rel="noopener">WHO/UNICEF estimates, reported by allAfrica</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>VaxCheck is not medical advice. For concerns about your child, ask a health worker.</footer>
+</body>
+</html>
